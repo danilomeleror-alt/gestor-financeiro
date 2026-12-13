@@ -1,0 +1,15 @@
+﻿# Dependências
+node_modules/
+
+# Arquivos de ambiente (senhas e conexão com banco)
+.env
+.env.*
+!.env.example
+
+# Pastas de build e compilação
+dist/
+build/
+
+# Logs e arquivos do sistema
+*.log
+.DS_Store

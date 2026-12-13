@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor Financeiro | Controle de Despesas</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>FinControl</h1>
+      </div>
+      <span class="badge-api" id="status-api">Conectado à API</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cards de Resumo -->
+    <section class="summary-grid">
+      <div class="card card-entrada">
+        <div class="card-header">
+          <span>Entradas</span>
+          <span class="icon up">↑</span>
+        </div>
+        <strong id="total-entradas">R$ 0,00</strong>
+      </div>
+
+      <div class="card card-saida">
+        <div class="card-header">
+          <span>Saídas</span>
+          <span class="icon down">↓</span>
+        </div>
+        <strong id="total-saidas">R$ 0,00</strong>
+      </div>
+
+      <div class="card card-saldo">
+        <div class="card-header">
+          <span>Saldo Atual</span>
+          <span class="icon balance">$</span>
+        </div>
+        <strong id="saldo-total">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <!-- Área Principal: Formulário + Tabela -->
+    <section class="workspace-grid">
+      <!-- Formulário de Nova Transação -->
+      <div class="panel form-panel">
+        <h2>Nova Transação</h2>
+        <form id="form-transacao">
+          <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <input type="text" id="descricao" placeholder="Ex: Salário, Mercado, Aluguel..." required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="valor">Valor (R$)</label>
+              <input type="number" id="valor" step="0.01" min="0.01" placeholder="0,00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tipo">Tipo</label>
+              <select id="tipo" required>
+                <option value="entrada">Entrada (+)</option>
+                <option value="saida">Saída (-)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="categoria">Categoria</label>
+              <select id="categoria" required>
+                <option value="Trabalho">Trabalho</option>
+                <option value="Alimentação">Alimentação</option>
+                <option value="Moradia">Moradia</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="data_transacao">Data</label>
+              <input type="date" id="data_transacao" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Adicionar Lançamento</button>
+        </form>
+      </div>
+
+      <!-- Histórico de Transações -->
+      <div class="panel table-panel">
+        <div class="panel-header">
+          <h2>Histórico de Transações</h2>
+          <span class="count-badge" id="contador-itens">0 registros</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Valor</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="lista-transacoes">
+              <!-- Preenchido automaticamente pelo app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
