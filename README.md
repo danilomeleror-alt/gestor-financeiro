@@ -54,7 +54,6 @@ Crie um arquivo .env dentro de backend/ baseado no .env.example com suas credenc
 ---
 
 npm run dev
-Use o código com cuidado.
 
 ---
 
